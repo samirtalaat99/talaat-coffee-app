@@ -1,0 +1,6 @@
+{
+  "name": "بن طلعت — إدارة المخزون والمبيعات",
+  "description": "تطبيق محمصة بن طلعت لإدارة مخزون البن الأخضر والمحمص والعبوات والمبيعات ومديونيات العملاء دون اتصال بالإنترنت.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
