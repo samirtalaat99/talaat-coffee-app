@@ -18,19 +18,30 @@ jobs:
           java-version: '17'
       - name: Install dependencies & build web
         run: |
-          npm ci || npm install
+          npm install --no-audit --no-fund --legacy-peer-deps
           npm run build
+      - name: Detect web output dir
+        id: webdir
+        run: |
+          if [ -d "dist" ]; then
+            echo "dir=dist" >> "$GITHUB_OUTPUT"
+          elif [ -d "build" ]; then
+            echo "dir=build" >> "$GITHUB_OUTPUT"
+          else
+            echo "No dist or build folder found"
+            exit 1
+          fi
       - name: Setup Capacitor & Android
         run: |
-          npm install @capacitor/core @capacitor/cli @capacitor/android
-          npx cap init "بن طلعت" "com.talaat.coffee" --web-dir=dist
+          npm install --no-save @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
+          npx cap init "Talaat Coffee" "com.talaat.coffee" --web-dir="${{ steps.webdir.outputs.dir }}"
           npx cap add android
           npx cap sync android
       - name: Build Debug APK
         run: |
           cd android
           chmod +x gradlew
-          ./gradlew assembleDebug
+          ./gradlew assembleDebug --no-daemon
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
